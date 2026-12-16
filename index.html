@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout: Ultimate Disc · 3D ultimate with real disc physics</title>
+<meta name="description" content="Free 3D 7-on-7 ultimate game for Windows, with real disc flight physics. Made in Brazil by a player who has been on the field since 2001.">
+<meta property="og:title" content="Layout: Ultimate Disc">
+<meta property="og:description" content="3D 7-on-7 ultimate, with real disc flight physics. Free for Windows.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- base ---------- */
+  :root {
+    --bg: #0d0e11; --bg2: #131418; --card: #191a1f; --line: #26282e;
+    --text: #e9e9ec; --muted: #9a9ca4; --red: #e0262d; --red2: #ff4249;
+    --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+    --body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --max: 1180px; --r: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { background: var(--bg); color: var(--text); font: 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
+  section { position: relative; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font: 700 12px/1 var(--body); letter-spacing: .16em;
+             text-transform: uppercase; color: var(--red2); }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+  h2.title { font: 400 clamp(40px, 6vw, 72px)/.98 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 14px 0 18px; }
+  h2.title em { font-style: normal; color: var(--red); }
+  .lead { font-size: 19px; color: #c9cad0; max-width: 640px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font: 700 16px/1 var(--body);
+         text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn.red { background: var(--red); color: #fff; box-shadow: 0 10px 30px -8px #e0262d99; }
+  .btn.red:hover { background: var(--red2); transform: translateY(-2px); box-shadow: 0 16px 40px -10px #e0262dcc; }
+  .btn.ghost { background: #ffffff12; color: #fff; backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px #ffffff2a; }
+  .btn.ghost:hover { background: #ffffff22; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* ---------- nav ---------- */
+  nav.top { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, backdrop-filter .3s, box-shadow .3s; }
+  nav.top.solid { background: #0d0e11cc; backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 #ffffff12; }
+  nav.top .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 400 24px/1 var(--display); letter-spacing: .04em; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  nav.top .links { display: flex; gap: 24px; margin-left: 12px; }
+  nav.top .links a { text-decoration: none; color: #c8c9cf; font-weight: 600; font-size: 15px; }
+  nav.top .links a:hover { color: #fff; }
+  nav.top .right { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .lang { display: flex; padding: 3px; border-radius: 999px; background: #ffffff10; box-shadow: inset 0 0 0 1px #ffffff1c; }
+  .lang button { border: 0; background: none; color: #b9bac0; font: 700 12px/1 var(--body); padding: 8px 11px; border-radius: 999px; cursor: pointer; letter-spacing: .06em; }
+  .lang button.on { background: #fff; color: #111; }
+  nav.top .btn { padding: 11px 18px; font-size: 14px; }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 100svh; display: grid; align-items: end; padding: 120px 0 72px; overflow: hidden; isolation: isolate; }
+  .hero .bg { position: absolute; inset: 0; z-index: -2; background: url("assets/hero.jpg") center 40% / cover;
+              animation: drift 30s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: scale(1.06) translateX(0); } to { transform: scale(1.16) translateX(-2%); } }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, #0d0e11f2 0%, #0d0e11b8 38%, #0d0e1130 70%, #0d0e1100 100%),
+                linear-gradient(0deg, var(--bg) 0%, #0d0e1100 40%), linear-gradient(180deg, #0d0e11aa 0%, #0d0e1100 25%); }
+  .hero .logo { width: min(560px, 90%); filter: drop-shadow(0 18px 40px #000a); margin: 18px 0 8px -8px; }
+  .hero h1 { font: 600 clamp(20px, 2.3vw, 27px)/1.35 var(--body); max-width: 560px; color: #f1f1f3; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .hero .meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: 600 13px/1 var(--body); padding: 8px 12px; border-radius: 999px; background: #ffffff10; color: #d5d6db; box-shadow: inset 0 0 0 1px #ffffff18; }
+  .scroll-hint { position: absolute; left: 50%; bottom: 22px; translate: -50%; width: 26px; height: 42px; border-radius: 20px; box-shadow: inset 0 0 0 2px #ffffff55; }
+  .scroll-hint::after { content: ""; position: absolute; left: 50%; top: 9px; width: 4px; height: 8px; translate: -50%; border-radius: 4px; background: #fff; animation: wheel 1.8s infinite; }
+  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+  /* ---------- stats ---------- */
+  .stats { margin-top: -30px; position: relative; z-index: 2; }
+  .stats .grid { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-radius: var(--r);
+                 box-shadow: 0 30px 60px -30px #000, inset 0 0 0 1px var(--line); overflow: hidden; }
+  .stat { padding: 30px 24px; text-align: center; position: relative; }
+  .stat + .stat::before { content: ""; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: var(--line); }
+  .stat b { display: block; font: 400 clamp(44px, 5vw, 64px)/1 var(--display); color: #fff; }
+  .stat b span { color: var(--red); }
+  .stat small { color: var(--muted); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+
+  /* ---------- physics ---------- */
+  .physics { padding: 130px 0 60px; }
+  .physics .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tags span { font: 700 13px/1 var(--body); padding: 10px 14px; border-radius: 10px; background: #e0262d18; color: #ff8a8f; box-shadow: inset 0 0 0 1px #e0262d40; }
+  .shot { border-radius: var(--r); overflow: hidden; box-shadow: 0 40px 80px -30px #000, 0 0 0 1px #ffffff14; transform: perspective(1400px) rotateY(-7deg) rotateX(2deg);
+          transition: transform .6s; }
+  .shot:hover { transform: perspective(1400px) rotateY(0) rotateX(0); }
+
+  /* ---------- features (bento) ---------- */
+  .features { padding: 80px 0; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 40px; }
+  .card { background: var(--card); border-radius: var(--r); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column;
+          transition: transform .3s, box-shadow .3s; }
+  .card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px #e0262d55, 0 24px 50px -24px #000; }
+  .card .img { aspect-ratio: 16/9; overflow: hidden; }
+  .card .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+  .card:hover .img img { transform: scale(1.05); }
+  .card .txt { padding: 22px 24px 26px; }
+  .card h3 { font: 400 28px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 8px; }
+  .card p { color: #b8b9c0; font-size: 16px; }
+  .card .n { font: 800 12px/1 var(--body); color: var(--red2); letter-spacing: .14em; margin-bottom: 10px; display: block; }
+  .c1 { grid-column: span 4; } .c2 { grid-column: span 2; } .c3 { grid-column: span 2; } .c4 { grid-column: span 4; }
+  .c2 .img, .c3 .img { aspect-ratio: 4/3.2; }
+
+  /* ---------- video ---------- */
+  .howto { padding: 60px 0 100px; text-align: center; }
+  .howto .lead { margin-inline: auto; }
+  .player { position: relative; margin: 40px auto 0; max-width: 980px; aspect-ratio: 16/9; border-radius: var(--r); overflow: hidden; cursor: pointer;
+            box-shadow: 0 40px 90px -40px #000, 0 0 0 1px #ffffff14; background: #000; }
+  .player img { width: 100%; height: 100%; object-fit: cover; opacity: .75; transition: opacity .3s, transform .8s; }
+  .player:hover img { opacity: .9; transform: scale(1.03); }
+  .play { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px; border-radius: 50%; background: var(--red); display: grid; place-items: center;
+          box-shadow: 0 0 0 14px #e0262d33, 0 20px 40px #0008; transition: transform .25s; }
+  .player:hover .play { transform: scale(1.08); }
+  .play svg { width: 34px; margin-left: 6px; fill: #fff; }
+  .player .dur { position: absolute; right: 16px; bottom: 14px; }
+
+  /* ---------- more ---------- */
+  .more .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+  .mini { padding: 24px; border-radius: var(--r); background: linear-gradient(180deg, #1b1c21, #15161a); box-shadow: inset 0 0 0 1px var(--line); }
+  .mini i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #e0262d1f; margin-bottom: 16px; }
+  .mini i svg { width: 22px; height: 22px; stroke: var(--red2); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .mini b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .mini p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+  /* ---------- story ---------- */
+  .story { padding: 140px 0 120px; margin-top: 100px; background:
+           radial-gradient(900px 500px at 85% 0%, #e0262d1c, transparent 70%), var(--bg2); border-block: 1px solid var(--line); }
+  .story .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; }
+  .story .photo { position: sticky; top: 100px; align-self: start; }
+  .story .photo img { border-radius: var(--r); box-shadow: 0 40px 80px -30px #000; aspect-ratio: 4/5; object-fit: cover; object-position: 35% 50%; width: 100%; }
+  .story .photo figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; }
+  .story p { color: #cfd0d6; margin-top: 16px; }
+  .story p strong { color: #fff; }
+  .tl { list-style: none; padding: 0; margin: 36px 0; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--red), #e0262d22); }
+  .tl li { position: relative; padding: 0 0 22px 40px; }
+  .tl li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg2); box-shadow: inset 0 0 0 3px var(--red); }
+  .tl li.big::before { background: var(--red); box-shadow: 0 0 0 5px #e0262d33; }
+  .tl .y { font: 400 30px/1 var(--display); color: #fff; margin-right: 10px; }
+  .tl .pl { font-weight: 700; color: var(--red2); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+  .tl .d { display: block; color: #b8b9c0; font-size: 16px; margin-top: 4px; }
+  .mosaic { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 120px; gap: 10px; margin: 40px 0; }
+  .mosaic figure { position: relative; border-radius: 12px; overflow: hidden; }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+  .mosaic figure:hover img { transform: scale(1.06); }
+  .mosaic figcaption { position: absolute; left: 10px; bottom: 10px; font: 700 12px/1 var(--body); padding: 6px 9px; border-radius: 7px; background: #000b; backdrop-filter: blur(6px); }
+  .m1 { grid-column: span 4; grid-row: span 2; } .m2 { grid-column: span 2; grid-row: span 2; }
+  .m3 { grid-column: span 2; grid-row: span 2; } .m4 { grid-column: span 4; grid-row: span 2; }
+  .sign { display: flex; align-items: center; gap: 18px; margin-top: 34px; padding: 22px; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); flex-wrap: wrap; }
+  .sign .who b { display: block; font: 400 28px/1 var(--display); letter-spacing: .02em; }
+  .sign .who span { color: var(--muted); font-size: 14px; font-weight: 600; }
+  .sign .num { font: 400 46px/1 var(--display); color: var(--red); width: 64px; height: 64px; border-radius: 16px; background: #e0262d18; display: grid; place-items: center; box-shadow: inset 0 0 0 1px #e0262d55; }
+  .socials { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .socials a { text-decoration: none; font: 700 13px/1 var(--body); padding: 10px 14px; border-radius: 999px; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff1c; transition: background .2s; }
+  .socials a:hover { background: var(--red); }
+
+  /* ---------- download ---------- */
+  .download { padding: 120px 0; }
+  .dl { border-radius: 28px; padding: clamp(36px, 6vw, 72px); overflow: hidden; position: relative; isolation: isolate;
+        background: linear-gradient(120deg, #b3121a, #e0262d 55%, #ff5a4f); box-shadow: 0 50px 100px -40px #e0262d88; }
+  .dl::after { content: ""; position: absolute; right: -60px; bottom: -80px; width: 520px; height: 300px; z-index: -1; opacity: .16;
+               background: url("assets/logo.png") center / contain no-repeat; filter: brightness(0) invert(1); transform: rotate(-8deg); }
+  .dl h2 { font: 400 clamp(44px, 7vw, 88px)/.95 var(--display); text-transform: uppercase; }
+  .dl p { max-width: 560px; margin-top: 14px; color: #ffe6e6; }
+  .dl .btn { background: #fff; color: #b3121a; margin-top: 30px; padding: 18px 30px; font-size: 17px; }
+  .dl .btn:hover { transform: translateY(-2px); }
+  .dl .req { margin-top: 22px; font-size: 14px; color: #ffd9d9; max-width: 640px; }
+  .dl .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 22px 34px; }
+  .dl .count { margin-top: 30px; padding: 14px 22px; border-radius: 18px; background: #00000026; box-shadow: inset 0 0 0 1px #ffffff33; }
+  .dl .count b { display: block; font: 400 clamp(38px, 5vw, 56px)/1 var(--display); color: #fff; letter-spacing: .02em; }
+  .dl .count span { font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #ffe0e0; }
+  .dl .count[hidden] { display: none; }
+  .dl .alt { margin-top: 12px; font-size: 14px; color: #ffe0e0; }
+  .dl .alt a { color: #fff; font-weight: 700; }
+
+  /* ---------- feedback ---------- */
+  .feedback { padding: 0 0 120px; }
+  .fb { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding: clamp(30px, 5vw, 56px); border-radius: 28px;
+        background: radial-gradient(120% 140% at 0% 0%, #e0262d1f, transparent 55%), var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+  .fb h2 { font: 400 clamp(38px, 5vw, 64px)/.98 var(--display); text-transform: uppercase; }
+  .fb h2 em { font-style: normal; color: var(--red); }
+  .fb > div > p { color: var(--muted); margin-top: 14px; max-width: 460px; }
+  .fb .btn { margin-top: 26px; }
+  .promo { margin-top: 22px; display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 16px; max-width: 480px;
+           background: linear-gradient(120deg, #e0262d2e, #e0262d0d); box-shadow: inset 0 0 0 1px #e0262d66; }
+  .promo .jersey { flex: none; width: 54px; height: 54px; border-radius: 14px; background: var(--red); display: grid; place-items: center;
+                   font: 400 30px/1 var(--display); color: #fff; box-shadow: 0 10px 24px -8px #e0262d; }
+  .promo b { display: block; color: #fff; font-size: 16px; }
+  .promo span { display: block; color: #d6d7dc; font-size: 14px; line-height: 1.45; margin-top: 2px; }
+  .fb-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fb-list div { padding: 18px; border-radius: 16px; background: #ffffff08; box-shadow: inset 0 0 0 1px #ffffff12; transition: transform .25s, box-shadow .25s; }
+  .fb-list div:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px #e0262d66; }
+  .fb-list svg { width: 26px; height: 26px; color: var(--red); }
+  .fb-list b { display: block; margin-top: 10px; font-size: 15px; }
+  .fb-list span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+  footer a { color: inherit; }
+  @media (max-width: 960px) { .fb { grid-template-columns: 1fr; gap: 30px; } }
+  @media (max-width: 640px) { .fb-list { grid-template-columns: 1fr; } }
+
+  footer { padding: 40px 0 60px; color: #7d7f87; font-size: 14px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  footer img { width: 28px; border-radius: 7px; }
+  footer .tm { flex-basis: 100%; font-size: 12px; color: #5f6169; }
+
+  /* ---------- modal ---------- */
+  .modal { position: fixed; inset: 0; z-index: 100; background: #000d; display: none; place-items: center; padding: 24px; backdrop-filter: blur(6px); }
+  .modal.on { display: grid; }
+  .modal video, .modal iframe { width: min(1100px, 100%); border-radius: 14px; box-shadow: 0 30px 80px #000; border: 0; }
+  .modal iframe { aspect-ratio: 16/9; height: auto; }
+  .modal .x { position: absolute; top: 18px; right: 22px; font: 300 40px/1 var(--body); color: #fff; background: none; border: 0; cursor: pointer; }
+
+  /* ---------- reveal ---------- */
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .hero .bg { animation: none; } html { scroll-behavior: auto; } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 960px) {
+    nav.top .links { display: none; }
+    .physics .grid, .story .grid { grid-template-columns: 1fr; gap: 40px; }
+    .story .photo { position: static; }
+    .story .photo img { aspect-ratio: 16/10; }
+    .more .grid { grid-template-columns: 1fr 1fr; }
+    .c1, .c2, .c3, .c4 { grid-column: span 3; }
+    .c1 .img, .c2 .img, .c3 .img, .c4 .img { aspect-ratio: 16/10; }
+    .shot { transform: none; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    nav.top .btn { display: none; }
+    .stats .grid { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3)::before { display: none; }
+    .c1, .c2, .c3, .c4 { grid-column: span 6; }
+    .more .grid { grid-template-columns: 1fr; }
+    .mosaic { grid-auto-rows: 90px; }
+    .m1, .m4 { grid-column: span 6; } .m2, .m3 { grid-column: span 3; }
+    .socials { margin-left: 0; }
+    .hero { padding-bottom: 90px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icone.png" alt="">LAYOUT</a>
+    <div class="links">
+      <a href="#game" data-i18n="nav.game">The game</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#story" data-i18n="nav.story">My story</a>
+    </div>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" class="on">EN</button><button data-lang="pt">PT</button>
+      </div>
+      <a class="btn red" href="#download" data-i18n="nav.download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="bg"></div>
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="hero.eyebrow">Free · Windows · Beta</span>
+    <img class="logo" src="assets/logo.png" alt="Layout: Ultimate Disc">
+    <h1 data-i18n="hero.h1">3D 7-on-7 ultimate, with real disc flight physics.</h1>
+    <div class="ctas">
+      <a class="btn red" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span data-i18n="hero.dl">Download free</span></a>
+      <button class="btn ghost" data-video="trailer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-i18n="hero.trailer">Watch trailer</span></button>
+    </div>
+    <div class="meta"><span class="chip" data-ver>v0.1.3</span><span class="chip">83 MB</span><span class="chip">English · Português</span><span class="chip" id="dl-chip" hidden></span></div>
+  </div>
+  <span class="scroll-hint" aria-hidden="true"></span>
+</header>
+
+<!-- ============ STATS ============ -->
+<section class="stats" id="game">
+  <div class="wrap">
+    <div class="grid rv">
+      <div class="stat"><b data-count="9">9</b><small data-i18n="st.teams">teams</small></div>
+      <div class="stat"><b data-count="14">14</b><small data-i18n="st.roster">players per roster</small></div>
+      <div class="stat"><b data-count="15">15</b><small data-i18n="st.attr">attributes per player</small></div>
+      <div class="stat"><b>WF<span>DF</span></b><small data-i18n="st.rules">official rules</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHYSICS ============ -->
+<section class="physics">
+  <div class="wrap grid">
+    <div class="rv">
+      <span class="eyebrow" data-i18n="ph.eyebrow">Real physics</span>
+      <h2 class="title" data-i18n-html="ph.title">Made for people who <em>actually play</em> ultimate</h2>
+      <p class="lead" data-i18n="ph.lead">The disc's flight is simulated with lift, drag, spin and wind. Every throw comes out of the physics, not out of a canned animation.</p>
+      <div class="tags"><span>Backhand</span><span>Forehand</span><span>Hammer</span><span>Hyzer</span><span>Anhyzer</span><span data-i18n="ph.fade">Late fade</span><span data-i18n="ph.wind">Wind</span></div>
+    </div>
+    <div class="shot rv"><img src="assets/voo.jpg" data-pt="assets/pt/voo.jpg" alt="The disc in flight, with its physics readout"></div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i18n="ft.eyebrow">On the field</span>
+      <h2 class="title" data-i18n-html="ft.title">Every part of the point, <em>in your hands</em></h2>
+    </div>
+    <div class="bento">
+      <article class="card c1 rv"><div class="img"><img src="assets/1-disputa-no-ar.jpg" data-pt="assets/pt/1-disputa-no-ar.jpg" alt=""></div>
+        <div class="txt"><span class="n">01</span><h3 data-i18n="f1.t">Battles in the air</h3><p data-i18n-html="f1.d">Hit the timing to catch, jump or lay out. A <b>Perfect</b> reaches further and wins the tie when two players arrive together, on offense or defense.</p></div></article>
+      <article class="card c2 rv"><div class="img"><img src="assets/3-pull.jpg" data-pt="assets/pt/3-pull.jpg" alt=""></div>
+        <div class="txt"><span class="n">02</span><h3 data-i18n="f2.t">Disc-golf-style pulls</h3><p data-i18n="f2.d">Pick the line and the curve, run up, fill the bar and release on time.</p></div></article>
+      <article class="card c3 rv"><div class="img"><img src="assets/2-lancamento.jpg" data-pt="assets/pt/2-lancamento.jpg" alt=""></div>
+        <div class="txt"><span class="n">03</span><h3 data-i18n="f3.t">Throws with control</h3><p data-i18n="f3.d">Tap for a floaty, hold for a bullet, or lead your cutter into space.</p></div></article>
+      <article class="card c4 rv"><div class="img"><img src="assets/4-tatica.jpg" data-pt="assets/pt/4-tatica.jpg" alt=""></div>
+        <div class="txt"><span class="n">04</span><h3 data-i18n="f4.t">Strategy and roster</h3><p data-i18n="f4.d">Vertical, horizontal or iso on offense; force or zone on defense. Set your O and D lines, manage stamina and make subs.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO ============ -->
+<section class="howto">
+  <div class="wrap rv">
+    <span class="eyebrow" data-i18n="hw.eyebrow">Tutorial</span>
+    <h2 class="title" data-i18n-html="hw.title">Learn it in <em>2 minutes</em></h2>
+    <p class="lead" data-i18n="hw.lead">Pull, pass, defend and score: the whole game explained in one short video.</p>
+    <div class="player" data-video="howto"><img src="assets/3-pull.jpg" data-pt="assets/pt/3-pull.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></span><span class="chip dur">1:53</span></div>
+  </div>
+</section>
+
+<!-- ============ MORE ============ -->
+<section class="more">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow" data-i18n="mo.eyebrow">And more</span></div>
+    <div class="grid">
+      <div class="mini rv"><i><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg></i><b data-i18n="m1.t">Quick match, Tournament, Cup</b><p data-i18n="m1.d">With saved championships.</p></div>
+      <div class="mini rv"><i><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4zM8 9h8M8 13h6"/></svg></i><b data-i18n="m2.t">Official WFDF rules</b><p data-i18n="m2.d">Stall count, double team, brick, Callahan, lines and pivot.</p></div>
+      <div class="mini rv"><i><svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a3 3 0 1 0-1-5.8M21 20a6 6 0 0 0-4-5.6"/></svg></i><b data-i18n="m3.t">A real sideline</b><p data-i18n="m3.d">A crowd, subs under the tents, even a dog chasing the play with a disc.</p></div>
+      <div class="mini rv"><i><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0-8-8M12 12l4-3M4 12h2M12 4v2"/></svg></i><b data-i18n="m4.t">Your way</b><p data-i18n="m4.d">Three difficulty levels, three cameras, English or Portuguese.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="story" id="story">
+  <div class="wrap grid">
+    <figure class="photo rv">
+      <img src="assets/historia/1-layout.jpg" alt="Laying out for the disc">
+    </figure>
+    <div>
+      <div class="rv">
+        <span class="eyebrow" data-i18n="sy.eyebrow">Why I'm making this</span>
+        <h2 class="title" data-i18n-html="sy.title">25 years <em>on the field</em></h2>
+        <p class="lead" data-i18n-html="sy.lead"><strong>In 2001, some friends put a disc in my hands.</strong> I was 15, finishing school in Brazil, a country where ultimate was tiny, and still is. I had no idea that piece of plastic would take me around the world.</p>
+      </div>
+      <ol class="tl rv">
+        <li class="big"><span class="y">2001</span><span class="pl" data-i18n="t1.p">Brazil</span><span class="d" data-i18n-html="t1.d">I join <strong>NGF</strong>, still my team today, and for many years the best team in Brazil.</span></li>
+        <li class="big"><span class="y">2004</span><span class="pl" data-i18n="t2.p">Turku, Finland</span><span class="d" data-i18n="t2.d">My first world championship (WUGC), at 18. We won our first game against Russia, and I can still feel it.</span></li>
+        <li><span class="y">2007</span><span class="pl" data-i18n="t3.p">Maceió, Brazil</span><span class="d" data-i18n="t3.d">The beach worlds (WCBU), at home.</span></li>
+        <li><span class="y">2010</span><span class="pl" data-i18n="t4.p">Prague, Czechia</span><span class="d" data-i18n="t4.d">The club worlds (WUCC).</span></li>
+        <li class="big"><span class="y">2012</span><span class="pl" data-i18n="t5.p">Buenos Aires, Argentina</span><span class="d" data-i18n="t5.d">We win Espíritu Sudaka.</span></li>
+        <li><span class="y">2013</span><span class="pl" data-i18n="t6.p">Águas de Lindóia, Brazil</span><span class="d" data-i18n="t6.d">The Pan-American club championships (PAUCC), at home again.</span></li>
+        <li class="big"><span class="y">2026</span><span class="pl" data-i18n="t7.p">Sarasota, USA</span><span class="d" data-i18n="t7.d">Sunset, a grandmasters tournament, 25 years after my first throw.</span></li>
+      </ol>
+      <div class="mosaic rv">
+        <figure class="m1"><img src="assets/historia/4-ngf.jpg" alt=""><figcaption data-i18n="cap.ngf">NGF, my team since 2001</figcaption></figure>
+        <figure class="m2"><img src="assets/historia/5-sudaka-taca.jpg" alt=""><figcaption>Sudaka 2012</figcaption></figure>
+        <figure class="m3"><img src="assets/historia/6-sudaka-medalha.jpg" alt=""></figure>
+        <figure class="m4"><img src="assets/historia/7-paucc.jpg" alt=""><figcaption data-i18n="cap.paucc">PAUCC team, São Paulo</figcaption></figure>
+      </div>
+      <div class="rv">
+        <p data-i18n="sy.p1">The ultimate community is amazing: welcoming, close and passionate. I met incredible people, as players and as people, and for a long time I lived for this sport.</p>
+        <p data-i18n-html="sy.p2">And I always missed one thing: <strong>a fun ultimate game to play.</strong> One where the disc flies like a real disc, the hammer hangs in the wind and you can lay out at the last second. With AI and a lot of dedication, I think it's finally possible to get there.</p>
+        <p data-i18n="sy.p3">I hope you enjoy it. If you can help in any way, by playing, sharing it with your team, sending feedback or donating, I'll be extremely happy. See you on the field.</p>
+        <div class="sign">
+          <span class="num">5</span>
+          <div class="who"><b>Wagner Faim</b><span>NGF #5 · Brasil</span></div>
+          <div class="socials">
+            <a href="https://www.instagram.com/wagtfaim/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@wagnerfaim" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://br.linkedin.com/in/wagner-faim" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.facebook.com/Wagner.Faim" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="download" id="download">
+  <div class="wrap">
+    <div class="dl rv">
+      <h2 data-i18n-html="dl.title">Ready<br>for the pull?</h2>
+      <p data-i18n="dl.lead">Free for Windows. No install: unzip and play.</p>
+      <div class="row">
+        <a class="btn" id="dl-btn" href="https://github.com/wagtfaim/layout-ultimate-disc/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span data-i18n="dl.btn">Download for Windows</span></a>
+        <div class="count" id="dl-count" hidden><b id="dl-n">0</b><span data-i18n="dl.count">downloads so far</span></div>
+      </div>
+      <p class="alt"><span data-ver>v0.1.3</span> · .zip · 83 MB · <a href="https://github.com/wagtfaim/layout-ultimate-disc/releases" target="_blank" rel="noopener" data-i18n="dl.all">All versions</a></p>
+      <p class="req" data-i18n-html="dl.req">Windows 10 or 11, 64-bit, GPU with Vulkan or Direct3D 12. The file isn't digitally signed, so Windows may show a SmartScreen warning: click <b>More info</b>, then <b>Run anyway</b>. Press <b>H</b> in game to see all controls.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="feedback" id="feedback">
+  <div class="wrap">
+    <div class="fb rv">
+      <div>
+        <span class="eyebrow" data-i18n="fb.eyebrow">Feedback</span>
+        <h2 data-i18n-html="fb.title">Played it?<br><em>Tell me.</em></h2>
+        <p data-i18n="fb.lead">This is a beta built by one person, and every reply gets read. Two minutes of your time decide what comes next.</p>
+        <div class="promo"><span class="jersey">100</span><div><b data-i18n="fb.pt">Get into the game</b><span data-i18n="fb.pd">The first 100 people to send feedback become players in the game, with their own name and jersey number.</span></div></div>
+        <a class="btn red" href="#" data-feedback target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="fb.btn">Send feedback</span></a>
+      </div>
+      <div class="fb-list">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><b data-i18n="fb.1t">Found a bug?</b><span data-i18n="fb.1">Tell me what happened and, if you can, send a link to a screenshot.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><b data-i18n="fb.2t">What felt right</b><span data-i18n="fb.2">Throws, catches, layouts: what felt like real ultimate?</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><b data-i18n="fb.3t">What's off</b><span data-i18n="fb.3">Rules, AI, controls, camera. Be blunt: that's what helps.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><b data-i18n="fb.4t">Your team in the game</b><span data-i18n="fb.4">Want your club's name and colors in a future version? Say so.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/icone.png" alt="">
+    <span>© 2026 Wagner Faim · Layout: Ultimate Disc</span>
+    <a href="#" data-feedback target="_blank" rel="noopener" data-i18n="fb.btn">Send feedback</a>
+    <span class="tm" data-i18n="ft.tm">Frisbee is a registered trademark of Wham-O. This game is not affiliated with Wham-O or WFDF.</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal"><button class="x" aria-label="Close">×</button><video controls playsinline></video><iframe allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe></div>
+
+<script>
+// ---------- vídeos: quando subir no YouTube, troque pelo link (ex.: "https://www.youtube.com/watch?v=XXXX") ----------
+const VIDEOS = {
+  trailer: "../video/layout-promo-horizontal.mp4",
+  howto: "../video/layout-how-to-play-horizontal.mp4",
+};
+// ---------- formulário de feedback (o mesmo link do botão no jogo) ----------
+const FEEDBACK = "https://forms.gle/cAXLqJkcb6kFWZLq6";
+document.querySelectorAll("[data-feedback]").forEach(a => a.href = FEEDBACK);
+
+// ---------- download e contador: lê as releases do GitHub (repositório público do site) ----------
+const REPO = "wagtfaim/layout-ultimate-disc";
+fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100")
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(rels => {
+    rels = rels.filter(r => !r.draft);
+    const total = rels.reduce((s, r) => s + r.assets.reduce((a, x) => a + x.download_count, 0), 0);
+    const latest = rels.find(r => !r.prerelease) || rels[0];
+    if (latest) {
+      const zip = latest.assets.find(a => /\.zip$/i.test(a.name));
+      if (zip) document.getElementById("dl-btn").href = zip.browser_download_url;
+      document.querySelectorAll("[data-ver]").forEach(e => e.textContent = latest.tag_name);
+    }
+    if (total > 0) {
+      const fmt = n => n.toLocaleString(document.documentElement.lang);
+      window.DL_TOTAL = total;
+      const box = document.getElementById("dl-count"), n = document.getElementById("dl-n"), chip = document.getElementById("dl-chip");
+      box.hidden = false; chip.hidden = false;
+      const t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / 1400); n.textContent = fmt(Math.round(total * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      chip.textContent = "⬇ " + fmt(total);
+    }
+  })
+  .catch(() => {});
+
+// ---------- textos em português (o inglês está no próprio HTML) ----------
+const PT = {
+  "nav.game": "O jogo", "nav.features": "Recursos", "nav.story": "Minha história", "nav.download": "Baixar",
+  "hero.eyebrow": "Grátis · Windows · Beta",
+  "hero.h1": "Ultimate 7 contra 7 em 3D, com a física de voo do disco de verdade.",
+  "hero.dl": "Baixar grátis", "hero.trailer": "Ver o trailer",
+  "st.teams": "times", "st.roster": "jogadores por elenco", "st.attr": "atributos por jogador", "st.rules": "regras oficiais",
+  "ph.eyebrow": "Física de verdade",
+  "ph.title": "Feito para quem <em>joga de verdade</em>",
+  "ph.lead": "O voo do disco é simulado com sustentação, arrasto, giro e vento. Cada arremesso sai da física, não de uma animação pronta.",
+  "ph.fade": "Fade no fim", "ph.wind": "Vento",
+  "ft.eyebrow": "Em campo",
+  "ft.title": "Cada parte do ponto, <em>nas suas mãos</em>",
+  "f1.t": "Disputa no ar", "f1.d": "Acerte o tempo para agarrar, pular ou dar layout. Um <b>Perfeito</b> alcança mais longe e ganha a disputa quando os dois chegam juntos, no ataque ou na defesa.",
+  "f2.t": "Pull estilo disc golf", "f2.d": "Escolha a linha e a curva, corra, encha a barra e solte no tempo certo.",
+  "f3.t": "Passes com controle", "f3.d": "Toque para o flutuado, segure para a bala, ou lance no espaço para o cortador.",
+  "f4.t": "Tática e elenco", "f4.d": "Vertical, horizontal ou iso no ataque; force ou zona na defesa. Monte as linhas O e D, cuide do fôlego e faça as trocas.",
+  "hw.eyebrow": "Tutorial", "hw.title": "Aprenda em <em>2 minutos</em>",
+  "hw.lead": "Pull, passe, defesa e ponto: o jogo inteiro explicado num vídeo curto.",
+  "mo.eyebrow": "E mais",
+  "m1.t": "Jogo rápido, Torneio e Copa", "m1.d": "Com campeonatos salvos.",
+  "m2.t": "Regras oficiais da WFDF", "m2.d": "Contagem, marcação dupla, brick, Callahan, linhas e pivô.",
+  "m3.t": "Uma lateral de verdade", "m3.d": "Torcida, reservas nas tendas e até um cachorro correndo atrás da jogada com um disco.",
+  "m4.t": "Do seu jeito", "m4.d": "Três níveis de dificuldade, três câmeras, inglês ou português.",
+  "sy.eyebrow": "Por que estou fazendo este jogo",
+  "sy.title": "25 anos <em>em campo</em>",
+  "sy.lead": "<strong>Em 2001, uns amigos me apresentaram o ultimate.</strong> Eu tinha 15 anos, estava terminando a escola, num país onde o esporte era (e ainda é) muito pequeno. Não fazia ideia de que aquele disco ia me levar pelo mundo.",
+  "t1.p": "Brasil", "t1.d": "Entro no <strong>NGF</strong>, meu time até hoje, e por muitos anos o melhor time do Brasil.",
+  "t2.p": "Turku, Finlândia", "t2.d": "Meu primeiro mundial (WUGC), aos 18. Ganhamos o primeiro jogo contra a Rússia, e até hoje lembro dessa sensação.",
+  "t3.p": "Maceió, Brasil", "t3.d": "O mundial de praia (WCBU), em casa.",
+  "t4.p": "Praga, Tchéquia", "t4.d": "O mundial de clubes (WUCC).",
+  "t5.p": "Buenos Aires, Argentina", "t5.d": "Campeões do Espíritu Sudaka.",
+  "t6.p": "Águas de Lindóia, Brasil", "t6.d": "O Pan-Americano de clubes (PAUCC), de novo em casa.",
+  "t7.p": "Sarasota, EUA", "t7.d": "Sunset, um torneio de grandmasters, 25 anos depois do meu primeiro arremesso.",
+  "cap.ngf": "NGF, meu time desde 2001", "cap.paucc": "Time do PAUCC, São Paulo",
+  "sy.p1": "A comunidade do ultimate é sensacional: acolhedora, unida e apaixonada. Conheci pessoas incríveis, como jogadores e como pessoas, e por muito tempo eu vivi pelo esporte.",
+  "sy.p2": "E sempre senti falta de uma coisa: <strong>um jogo de ultimate divertido de jogar.</strong> Um em que o disco voa como disco de verdade, o hammer fica no vento e dá para fazer layout no último segundo. Com IA e muita dedicação, acho que agora é possível chegar lá.",
+  "sy.p3": "Espero que gostem. Quem puder ajudar, da maneira que for (jogando, compartilhando com o time, mandando sugestões ou doando), vai me deixar extremamente feliz. Nos vemos em campo.",
+  "dl.title": "Pronto<br>para o pull?",
+  "dl.lead": "Grátis para Windows. Não precisa instalar: descompacte e jogue.",
+  "dl.btn": "Baixar para Windows", "dl.count": "downloads até agora", "dl.all": "Todas as versões",
+  "fb.eyebrow": "Feedback",
+  "fb.title": "Jogou?<br><em>Me conta.</em>",
+  "fb.lead": "É um beta feito por uma pessoa só, e eu leio todas as respostas. Dois minutos seus decidem o que vem a seguir.",
+  "fb.btn": "Enviar feedback",
+  "fb.pt": "Entre no jogo", "fb.pd": "As 100 primeiras pessoas que mandarem feedback viram atletas do jogo, com o próprio nome e número da camisa.",
+  "fb.1t": "Achou um bug?", "fb.1": "Conte o que aconteceu e, se puder, mande o link de um print.",
+  "fb.2t": "O que ficou bom", "fb.2": "Arremessos, pegadas, layouts: o que pareceu ultimate de verdade?",
+  "fb.3t": "O que está estranho", "fb.3": "Regras, IA, controles, câmera. Pode ser sincero: é isso que ajuda.",
+  "fb.4t": "Seu time no jogo", "fb.4": "Quer o nome e as cores do seu time numa próxima versão? Fala aí.",
+  "dl.req": "Windows 10 ou 11 de 64 bits, placa de vídeo com Vulkan ou Direct3D 12. O arquivo não tem assinatura digital, então o Windows pode avisar: clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. A tecla <b>H</b> mostra os controles.",
+  "ft.tm": "Frisbee é marca registrada da Wham-O. Este jogo não tem ligação com a Wham-O nem com a WFDF.",
+};
+
+// guarda o inglês do HTML para poder voltar
+const EN = {};
+document.querySelectorAll("[data-i18n]").forEach(el => EN[el.dataset.i18n] = el.textContent);
+document.querySelectorAll("[data-i18n-html]").forEach(el => EN[el.dataset.i18nHtml] = el.innerHTML);
+document.querySelectorAll("img[data-pt]").forEach(el => el.dataset.en = el.getAttribute("src"));
+
+function setLang(l) {
+  const d = l === "pt" ? PT : EN;
+  document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (d[k]) el.textContent = d[k]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.dataset.i18nHtml; if (d[k]) el.innerHTML = d[k]; });
+  document.querySelectorAll("img[data-pt]").forEach(el => el.src = l === "pt" ? el.dataset.pt : el.dataset.en);
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+// padrão em inglês; navegador em português abre em português; a escolha da pessoa fica salva
+setLang(saved || ((navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en"));
+
+// nav sólida ao rolar
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// aparecer ao rolar + contagem dos números
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+  e.target.querySelectorAll("[data-count]").forEach(b => {
+    const n = +b.dataset.count, t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}), { threshold: .15 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+// vídeo numa janela
+const modal = document.getElementById("modal"), mv = modal.querySelector("video"), mf = modal.querySelector("iframe");
+const ytId = u => (u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+document.querySelectorAll("[data-video]").forEach(el => el.onclick = () => {
+  const u = VIDEOS[el.dataset.video], id = ytId(u);
+  mv.hidden = !!id; mf.hidden = !id;
+  if (id) mf.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+  else { mv.src = u; mv.play(); }
+  modal.classList.add("on");
+});
+const close = () => { mv.pause(); mv.removeAttribute("src"); mv.load(); mf.src = "about:blank"; modal.classList.remove("on"); };
+modal.onclick = e => { if (e.target === modal || e.target.classList.contains("x")) close(); };
+addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+</script>
+</body>
+</html>
