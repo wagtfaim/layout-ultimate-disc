@@ -256,6 +256,7 @@
       <a href="#game" data-i18n="nav.game">The game</a>
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#story" data-i18n="nav.story">My story</a>
+      <a href="changelog.html" data-i18n="nav.new">What's new</a>
     </div>
     <div class="right">
       <div class="lang" role="group" aria-label="Language">
@@ -407,7 +408,7 @@
         <a class="btn" id="dl-btn" href="https://github.com/wagtfaim/layout-ultimate-disc/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span data-i18n="dl.btn">Download for Windows</span></a>
         <div class="count" id="dl-count" hidden><b id="dl-n">0</b><span data-i18n="dl.count">downloads so far</span></div>
       </div>
-      <p class="alt"><span data-ver>v0.1.3</span> · .zip · 83 MB · <a href="https://github.com/wagtfaim/layout-ultimate-disc/releases" target="_blank" rel="noopener" data-i18n="dl.all">All versions</a></p>
+      <p class="alt"><span data-ver>v0.1.3</span> · .zip · 83 MB · <a href="changelog.html" data-i18n="dl.all">What's new and all versions</a></p>
       <p class="req" data-i18n-html="dl.req">Windows 10 or 11, 64-bit, GPU with Vulkan or Direct3D 12. The file isn't digitally signed, so Windows may show a SmartScreen warning: click <b>More info</b>, then <b>Run anyway</b>. Press <b>H</b> in game to see all controls.</p>
     </div>
   </div>
@@ -439,6 +440,7 @@
     <img src="assets/icone.png" alt="">
     <span>© 2026 Wagner Faim · Layout: Ultimate Disc</span>
     <a href="#" data-feedback target="_blank" rel="noopener" data-i18n="fb.btn">Send feedback</a>
+    <a href="changelog.html" data-i18n="nav.new">What's new</a>
     <span class="tm" data-i18n="ft.tm">Frisbee is a registered trademark of Wham-O. This game is not affiliated with Wham-O or WFDF.</span>
   </div>
 </footer>
@@ -483,7 +485,7 @@ fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100")
 
 // ---------- textos em português (o inglês está no próprio HTML) ----------
 const PT = {
-  "nav.game": "O jogo", "nav.features": "Recursos", "nav.story": "Minha história", "nav.download": "Baixar",
+  "nav.game": "O jogo", "nav.features": "Recursos", "nav.story": "Minha história", "nav.new": "Novidades", "nav.download": "Baixar",
   "hero.eyebrow": "Grátis · Windows · Beta",
   "hero.h1": "Ultimate 7 contra 7 em 3D, com a física de voo do disco de verdade.",
   "hero.dl": "Baixar grátis", "hero.trailer": "Ver o trailer",
@@ -521,7 +523,7 @@ const PT = {
   "sy.p3": "Espero que gostem. Quem puder ajudar, da maneira que for (jogando, compartilhando com o time, mandando sugestões ou doando), vai me deixar extremamente feliz. Nos vemos em campo.",
   "dl.title": "Pronto<br>para o pull?",
   "dl.lead": "Grátis para Windows. Não precisa instalar: descompacte e jogue.",
-  "dl.btn": "Baixar para Windows", "dl.count": "downloads até agora", "dl.all": "Todas as versões",
+  "dl.btn": "Baixar para Windows", "dl.count": "downloads até agora", "dl.all": "Novidades e todas as versões",
   "fb.eyebrow": "Feedback",
   "fb.title": "Jogou?<br><em>Me conta.</em>",
   "fb.lead": "É um beta feito por uma pessoa só, e eu leio todas as respostas. Dois minutos seus decidem o que vem a seguir.",

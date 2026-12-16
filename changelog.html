@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new · Layout: Ultimate Disc</title>
+<meta name="description" content="Release notes for Layout: Ultimate Disc: what changed in each version of the free 3D ultimate game.">
+<meta property="og:title" content="What's new in Layout: Ultimate Disc">
+<meta property="og:description" content="Release notes: what changed in each version.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* mesma base visual da landing (index.html) */
+  :root {
+    --bg: #0d0e11; --bg2: #131418; --card: #191a1f; --line: #26282e;
+    --text: #e9e9ec; --muted: #9a9ca4; --red: #e0262d; --red2: #ff4249;
+    --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+    --body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --max: 900px; --r: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { background: var(--bg); color: var(--text); font: 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { width: min(var(--max), 100% - 48px); margin-inline: auto; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font: 700 12px/1 var(--body); letter-spacing: .16em;
+             text-transform: uppercase; color: var(--red2); }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; font: 700 15px/1 var(--body);
+         text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn.red { background: var(--red); color: #fff; box-shadow: 0 10px 30px -8px #e0262d99; }
+  .btn.red:hover { background: var(--red2); transform: translateY(-2px); }
+  .btn.ghost { background: #ffffff12; color: #fff; box-shadow: inset 0 0 0 1px #ffffff2a; }
+  .btn.ghost:hover { background: #ffffff22; }
+  .btn svg { width: 17px; height: 17px; }
+
+  nav.top { position: fixed; inset: 0 0 auto; z-index: 50; background: #0d0e11cc; backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 #ffffff12; }
+  nav.top .wrap { display: flex; align-items: center; gap: 20px; height: 68px; width: min(1180px, 100% - 48px); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 400 24px/1 var(--display); letter-spacing: .04em; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  nav.top .back { text-decoration: none; color: #c8c9cf; font-weight: 600; font-size: 15px; }
+  nav.top .back:hover { color: #fff; }
+  nav.top .right { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .lang { display: flex; padding: 3px; border-radius: 999px; background: #ffffff10; box-shadow: inset 0 0 0 1px #ffffff1c; }
+  .lang button { border: 0; background: none; color: #b9bac0; font: 700 12px/1 var(--body); padding: 8px 11px; border-radius: 999px; cursor: pointer; letter-spacing: .06em; }
+  .lang button.on { background: #fff; color: #111; }
+
+  header.head { padding: 150px 0 50px; background: radial-gradient(900px 420px at 80% 0%, #e0262d22, transparent 70%); }
+  header.head h1 { font: 400 clamp(52px, 8vw, 96px)/.95 var(--display); text-transform: uppercase; margin: 16px 0 18px; }
+  header.head h1 em { font-style: normal; color: var(--red); }
+  header.head p { font-size: 19px; color: #c9cad0; max-width: 620px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .jump a { text-decoration: none; font: 700 13px/1 var(--body); padding: 9px 13px; border-radius: 999px; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff1c; }
+  .jump a:hover { background: #ffffff1f; }
+
+  /* linha do tempo das versões */
+  .log { list-style: none; padding: 20px 0 100px; position: relative; }
+  .log::before { content: ""; position: absolute; left: 9px; top: 40px; bottom: 120px; width: 2px; background: linear-gradient(var(--red), #e0262d18); }
+  .rel { position: relative; padding-left: 48px; margin-bottom: 34px; }
+  .rel::before { content: ""; position: absolute; left: 1px; top: 30px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 3px var(--red); }
+  .rel.latest::before { background: var(--red); box-shadow: 0 0 0 6px #e0262d33; }
+  .box { background: var(--card); border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); padding: 26px 28px 28px; }
+  .rel.latest .box { background: radial-gradient(120% 120% at 100% 0%, #e0262d1c, transparent 60%), var(--card); box-shadow: inset 0 0 0 1px #e0262d55; }
+  .top-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; }
+  .ver { font: 400 44px/1 var(--display); letter-spacing: .02em; color: #fff; text-decoration: none; }
+  .date { color: var(--muted); font-weight: 600; font-size: 15px; }
+  .badge { font: 800 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: 7px 10px; border-radius: 8px; }
+  .badge.pub { background: var(--red); color: #fff; }
+  .badge.test { background: #ffffff10; color: #b9bac0; box-shadow: inset 0 0 0 1px #ffffff1c; }
+  .rel h2 { font: 700 21px/1.35 var(--body); margin: 14px 0 4px; color: #f3f3f5; }
+  .rel .sum { color: #b8b9c0; font-size: 16px; }
+  .group { margin-top: 18px; }
+  .group h3 { font: 800 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--red2); margin-bottom: 8px; }
+  .group ul { list-style: none; padding: 0; }
+  .group li { position: relative; padding-left: 20px; color: #d3d4d9; font-size: 16px; margin-top: 7px; }
+  .group li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 2px; background: var(--red); }
+  .group li b { color: #fff; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+  footer { padding: 40px 0 60px; color: #7d7f87; font-size: 14px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; width: min(1180px, 100% - 48px); }
+  footer img { width: 28px; border-radius: 7px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    nav.top .back { display: none; }
+    .box { padding: 22px 20px 24px; }
+    .rel { padding-left: 36px; }
+    .log::before { left: 7px; } .rel::before { left: -1px; }
+    .ver { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icone.png" alt="">LAYOUT</a>
+    <a class="back" href="./" data-i18n="nav.back">Back to the game page</a>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" class="on">EN</button><button data-lang="pt">PT</button>
+      </div>
+      <a class="btn red" href="./#download" data-i18n="nav.download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="head">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="h.eyebrow">Release notes</span>
+    <h1 data-i18n-html="h.title">What's <em>new</em></h1>
+    <p data-i18n="h.lead">Everything that changed in each version of the game, newest first. Your feedback decides a lot of what lands here.</p>
+    <div class="jump" id="jump"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <ol class="log" id="log"></ol>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/icone.png" alt="">
+    <span>© 2026 Wagner Faim · Layout: Ultimate Disc</span>
+    <a href="./" data-i18n="nav.back">Back to the game page</a>
+    <a href="https://forms.gle/cAXLqJkcb6kFWZLq6" target="_blank" rel="noopener" data-i18n="fb">Send feedback</a>
+  </div>
+</footer>
+
+<script>
+// ---------- versões (a mais nova primeiro) ----------
+// Para lançar uma versão: acrescente um item no topo, com o texto em inglês (en) e português (pt).
+// public: true para versões publicadas no GitHub (ganham o botão de download).
+const RELEASES = [
+  {
+    v: "0.1.3", date: "2026-12-16", public: true,
+    title: { en: "First public beta", pt: "Primeiro beta público" },
+    sum: {
+      en: "The first version anyone can download. It's built to collect feedback, so sending it is now one click away.",
+      pt: "A primeira versão que qualquer pessoa pode baixar. Ela foi feita para receber feedback, então agora mandar o seu está a um clique.",
+    },
+    groups: [
+      { k: "new", items: [
+        { en: "<b>Send feedback</b> button on the main menu, opening a short form (two minutes, no sign-in).",
+          pt: "Botão <b>Enviar feedback</b> no menu principal, que abre um formulário curto (dois minutos, sem login)." },
+        { en: "A feedback link on the end-of-match screen, after every game.",
+          pt: "Um link para o feedback na tela de fim de partida, depois de cada jogo." },
+        { en: "The game version now shows in the corner of the main menu, so bug reports say which build you played.",
+          pt: "A versão do jogo aparece no canto do menu principal, para quem relatar um bug dizer qual versão jogou." },
+      ]},
+    ],
+  },
+  {
+    v: "0.1.2", date: "2026-12-15",
+    title: { en: "Smarter cuts and a new logo", pt: "Cortes mais espertos e logo nova" },
+    groups: [
+      { k: "new", items: [
+        { en: "The new <b>Layout</b> logo on the main menu and a new game icon.",
+          pt: "A nova logo do <b>Layout</b> no menu principal e um ícone novo para o jogo." },
+      ]},
+      { k: "improved", items: [
+        { en: "<b>Positioning</b> now really matters: cutters with high Positioning look at more options and cut where they beat their own defender.",
+          pt: "O <b>Posicionamento</b> agora pesa de verdade: quem tem mais olha mais opções e corta para onde ganha do próprio marcador." },
+        { en: "A well-timed cut leaves the defender a step behind, while defenders with good Marking still stay close.",
+          pt: "Um corte na hora certa deixa o defensor um passo atrás. Quem tem boa Marcação continua colado." },
+        { en: "Cutters misread open space less often.",
+          pt: "Os cortadores erram menos a leitura do espaço livre." },
+      ]},
+    ],
+  },
+  {
+    v: "0.1.1", date: "2026-12-15",
+    title: { en: "Layout: Ultimate Disc is born", pt: "Nasce o Layout: Ultimate Disc" },
+    sum: {
+      en: "The biggest update so far: a new name, real teams with full rosters, championships, substitutions and two languages.",
+      pt: "A maior atualização até aqui: nome novo, times de verdade com elencos completos, campeonatos, trocas e dois idiomas.",
+    },
+    groups: [
+      { k: "new", items: [
+        { en: "New name: <b>Layout: Ultimate Disc</b> (it used to be called Ultimate Frisbee).",
+          pt: "Nome novo: <b>Layout: Ultimate Disc</b> (antes se chamava Ultimate Frisbee)." },
+        { en: "Main menu with <b>Quick match</b>, <b>Tournament</b> (6 teams, round robin and a final) and <b>Cup</b> (8-team knockout). Championships are saved, so you can continue later.",
+          pt: "Menu principal com <b>Jogo rápido</b>, <b>Torneio</b> (6 times, todos contra todos e final) e <b>Copa</b> (mata-mata com 8 times). Os campeonatos ficam salvos para continuar depois." },
+        { en: "9 teams, each with its own name, two kits and a 14-player roster.",
+          pt: "9 times, cada um com nome, duas camisas e um elenco de 14." },
+        { en: "<b>Player attributes</b>: 15 attributes per player, positions and levels (bronze, silver, gold, legend), shown as player cards (key I).",
+          pt: "<b>Atributos dos atletas</b>: 15 por jogador, posições e níveis (bronze, prata, ouro, lenda), em cards (tecla I)." },
+        { en: "<b>O and D lines</b>, stamina and substitutions between points.",
+          pt: "<b>Linhas de ataque e defesa</b>, fôlego e substituições entre os pontos." },
+        { en: "Full <b>English</b> and <b>Portuguese</b> versions.",
+          pt: "Jogo completo em <b>inglês</b> e <b>português</b>." },
+        { en: "Defender switch with Tab.",
+          pt: "Troca de defensor com o Tab." },
+      ]},
+      { k: "improved", items: [
+        { en: "Attributes now drive the game: Accuracy widens the throw bar, long throws near a player's Range get less precise, and Marking makes throws harder.",
+          pt: "Os atributos mudam o jogo: a Precisão alarga a barra do lançamento, lançamentos perto do limite do Alcance saem menos precisos e a Marcação dificulta o arremesso." },
+        { en: "Smarter defensive matchups: the best defender guards the best attacker, and in zone the best defender marks the thrower.",
+          pt: "Marcação mais esperta: o melhor defensor marca o melhor atacante e, na zona, o melhor defensor fica no lançador." },
+        { en: "The players on the sideline are the real subs from each roster.",
+          pt: "Quem está na lateral são os reservas de verdade de cada elenco." },
+      ]},
+    ],
+  },
+  {
+    v: "0.1.0", date: "2026-12-14",
+    title: { en: "The pull, rebuilt", pt: "O pull refeito" },
+    sum: {
+      en: "First numbered build, still called Ultimate Frisbee, focused on making the pull feel like a real pull.",
+      pt: "Primeira versão numerada, ainda com o nome Ultimate Frisbee, focada em deixar o pull com cara de pull de verdade.",
+    },
+    groups: [
+      { k: "improved", items: [
+        { en: "The pull lands where you aim: the thrower already releases with the angle that cancels the disc's natural turn.",
+          pt: "O pull cai onde você mira: o atleta já solta com a inclinação que compensa a virada natural do disco." },
+        { en: "Choose the curve, up to 20 degrees to each side.",
+          pt: "Escolha a curva, até 20 graus para cada lado." },
+        { en: "100% power is a strong real-world pull (about 31 m/s, 73 m). Go above it for more distance, at the cost of control.",
+          pt: "100% de força é um pull forte de verdade (cerca de 31 m/s, 73 m). Acima disso o disco vai mais longe, mas o lançamento perde o controle." },
+        { en: "Release the disc nose-down and it glides to the end; nose-up and it climbs, stalls and drops.",
+          pt: "Solto de nariz baixo, o disco plana até o fim; de nariz alto, ele empina, perde velocidade e despenca." },
+        { en: "The pull preview shows exactly where the disc will land.",
+          pt: "A prévia do pull mostra exatamente onde o disco vai cair." },
+        { en: "The computer's pulls account for crosswind.",
+          pt: "Os pulls do computador levam em conta o vento de lado." },
+      ]},
+    ],
+  },
+];
+
+const GH = "https://github.com/wagtfaim/layout-ultimate-disc/releases";
+const T = {
+  en: { "nav.back": "Back to the game page", "nav.download": "Download", "h.eyebrow": "Release notes",
+        "h.title": "What's <em>new</em>",
+        "h.lead": "Everything that changed in each version of the game, newest first. Your feedback decides a lot of what lands here.",
+        fb: "Send feedback", new: "New", improved: "Improved", fixed: "Fixed",
+        pub: "Public release", latest: "Latest", test: "Test build", dl: "Download", gh: "On GitHub",
+        note: "Versions before 0.1.3 were test builds and were not released publicly." },
+  pt: { "nav.back": "Voltar para a página do jogo", "nav.download": "Baixar", "h.eyebrow": "Notas de versão",
+        "h.title": "<em>Novidades</em>",
+        "h.lead": "Tudo o que mudou em cada versão do jogo, da mais nova para a mais antiga. O seu feedback decide muito do que chega aqui.",
+        fb: "Enviar feedback", new: "Novo", improved: "Melhorias", fixed: "Correções",
+        pub: "Versão pública", latest: "Mais recente", test: "Versão de teste", dl: "Baixar", gh: "No GitHub",
+        note: "As versões anteriores à 0.1.3 foram de teste e não foram publicadas." },
+};
+let zips = {};   // tag -> link do .zip, lido das releases do GitHub
+
+function fmtDate(iso, l) {
+  return new Date(iso + "T12:00:00").toLocaleDateString(l === "pt" ? "pt-BR" : "en-US", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function render(l) {
+  const t = T[l];
+  const latest = RELEASES.find(r => r.public);
+  document.getElementById("jump").innerHTML = RELEASES.map(r => `<a href="#v${r.v}">v${r.v}</a>`).join("");
+  document.getElementById("log").innerHTML = RELEASES.map(r => {
+    const tag = "v" + r.v, isLatest = r === latest;
+    const badges = (isLatest ? `<span class="badge pub">${t.latest}</span>` : "") +
+                   (r.public ? (isLatest ? "" : `<span class="badge pub">${t.pub}</span>`) : `<span class="badge test">${t.test}</span>`);
+    const groups = r.groups.map(g => `<div class="group"><h3>${t[g.k]}</h3><ul>${g.items.map(i => `<li>${i[l]}</li>`).join("")}</ul></div>`).join("");
+    const acts = r.public ? `<div class="acts">
+        <a class="btn red" href="${zips[tag] || GH + "/tag/" + tag}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>${t.dl} ${tag}</a>
+        <a class="btn ghost" href="${GH}/tag/${tag}" target="_blank" rel="noopener">${t.gh}</a></div>` : "";
+    return `<li class="rel${isLatest ? " latest" : ""}" id="${tag}"><div class="box">
+      <div class="top-row"><a class="ver" href="#${tag}">${tag}</a><span class="date">${fmtDate(r.date, l)}</span>${badges}</div>
+      <h2>${r.title[l]}</h2>${r.sum ? `<p class="sum">${r.sum[l]}</p>` : ""}${groups}${acts}</div></li>`;
+  }).join("") + `<li class="rel" style="padding-left:48px"><p class="note">${t.note}</p></li>`;
+}
+
+function setLang(l) {
+  const t = T[l];
+  document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
+  document.title = (l === "pt" ? "Novidades" : "What's new") + " · Layout: Ultimate Disc";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t[el.dataset.i18n]);
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t[el.dataset.i18nHtml]);
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+  render(l);
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  window.LANG = l;
+}
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(saved || ((navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en"));
+// ao abrir com #v0.1.x, a lista já existe quando o navegador procura a âncora
+const goHash = () => location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+goHash(); document.fonts?.ready.then(goHash);
+
+// download direto do .zip de cada versão publicada
+fetch("https://api.github.com/repos/wagtfaim/layout-ultimate-disc/releases?per_page=100")
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(rels => {
+    rels.forEach(r => { const z = r.assets.find(a => /\.zip$/i.test(a.name)); if (z) zips[r.tag_name] = z.browser_download_url; });
+    render(window.LANG);
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
