@@ -476,7 +476,7 @@ fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100")
       const t0 = performance.now();
       const step = t => { const k = Math.min(1, (t - t0) / 1400); n.textContent = fmt(Math.round(total * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
-      chip.textContent = "⬇ " + fmt(total);
+      chip.textContent = fmt(total) + " downloads";
     }
   })
   .catch(() => {});
