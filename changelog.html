@@ -146,6 +146,30 @@
 // public: true para versões publicadas no GitHub (ganham o botão de download).
 const RELEASES = [
   {
+    v: "0.1.5", date: "2026-12-28", public: true,
+    title: { en: "A more realistic look", pt: "Visual mais realista" },
+    sum: {
+      en: "New players, new field, new light. Disc flight, movement and rules are exactly the same as in 0.1.4.",
+      pt: "Jogadores, campo e luz novos. O voo do disco, os movimentos e as regras são exatamente os mesmos da 0.1.4.",
+    },
+    groups: [
+      { k: "new", items: [
+        { en: "<b>Graphics</b> in Settings: Low, Medium or High, applied right away. The game picks a level for your graphics card the first time.",
+          pt: "<b>Gráficos</b> nas Configurações: Baixa, Média ou Alta, com troca na hora. Na primeira vez o jogo escolhe o nível pela sua placa de vídeo." },
+        { en: "Players have a single smooth body, hands with fingers, clothes that swing as they run, and a face of their own.",
+          pt: "Os jogadores têm corpo contínuo, mãos com dedos, roupa que balança na corrida e um rosto para cada um." },
+      ]},
+      { k: "improved", items: [
+        { en: "3D grass near the camera (Medium and High), leafy trees, woods and hills around the field.",
+          pt: "Grama 3D perto da câmera (Média e Alta), árvores com folhas, mata e morros em volta do campo." },
+        { en: "Late-afternoon light, with longer and softer shadows and natural colors.",
+          pt: "Luz de fim de tarde, com sombras mais longas e suaves e cores naturais." },
+        { en: "The browser version gets the new look too, without the 3D grass.",
+          pt: "A versão de navegador também tem o visual novo, sem a grama 3D." },
+      ]},
+    ],
+  },
+  {
     v: "0.1.4", date: "2026-12-17", public: true,
     title: { en: "Training mode and the first supporters", pt: "Modo Treino e os primeiros apoiadores" },
     sum: {
